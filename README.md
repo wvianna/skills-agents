@@ -1,6 +1,10 @@
 # skills-agents
 
+[<img src="images/qrcode.png" alt="QR code para https://github.com/wvianna/skills-agents" width="160" align="right">](https://github.com/wvianna/skills-agents)
+
 Coleção de **skills para agentes de IA** (GitHub Copilot, Claude Code e compatíveis com o formato `SKILL.md`). Cada skill empacota instruções, regras, templates e scripts para que o agente execute uma tarefa especializada com consistência.
+
+Repositório: <https://github.com/wvianna/skills-agents>
 
 ## Estrutura
 
