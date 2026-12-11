@@ -49,6 +49,102 @@ Consequência: uma skill em `.github/skills/` não é vista automaticamente por 
 | `convert-documents-to-markdown` | Converter Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV e PDF para Markdown (GFM). |
 | `slurm-job-assistant` | Planejar, preparar, validar e documentar jobs HPC no Slurm: sbatch, GPU, MPI/OpenMP, arrays, diagnóstico e reprodutibilidade. |
 
+## Skills de HPC em detalhe
+
+As duas skills de HPC são complementares: o **Spack** entrega o ambiente reprodutível
+(`spack.yaml` + `spack.lock`) e o **Slurm** entrega o job que executa nesse ambiente.
+Ambas trabalham por gates de aprovação e não executam ação irreversível sem autorização
+explícita do usuário. A `slurm-job-assistant` também tem cópia em `.github/skills/` para
+descoberta direta pelo Copilot.
+
+### `spack-hpc-environment`
+
+Transforma uma necessidade científica em ambiente declarável, com inventário do cluster,
+validação e handoff que outro agente consegue retomar.
+
+- **Modelo de três estados:** Desired State (o que se quer) → Observed State (o que
+  existe, obtido por inventário somente leitura) → Reconciliation Plan (o que reutilizar,
+  declarar como externo ou compilar).
+- **Ordem de reconciliação:** reutilizar instalação Spack existente → declarar externos
+  institucionais (CUDA, MPI, BLAS, compilador) → reaproveitar build cache → compilar
+  apenas o que falta.
+- **Fluxo em 7 fases (F0–F7)** com 5 gates de aprovação (A1–A5): planejamento,
+  preparação, instalação, validação operacional e mudança de escopo.
+- **Regras duras:** diagnóstico somente leitura, sem `sudo`, nunca escrever na árvore
+  institucional, concretizar no nó de login, versionar `spack.yaml` e `spack.lock`.
+
+```mermaid
+flowchart TB
+    D["Desired State<br/>objetivo, linguagens, bibliotecas"] --> O["Observed State<br/>inventario somente leitura"]
+    O --> R["Reconciliation Plan<br/>reutilizar, externo, build cache, compilar"]
+    R --> V["Validacao<br/>teste minimo por tecnologia"]
+    V --> H["Handoff<br/>spack.yaml e spack.lock versionados"]
+```
+
+| Recurso | Conteúdo |
+|---|---|
+| `scripts/inspect-hpc.sh` | inventário de SO, CPU, memória, GPU e Slurm |
+| `scripts/inspect-spack.sh` | inventário do Spack, compiladores, externos e árvore de instalação |
+| `scripts/validate-environment.sh` | validação do ambiente instalado |
+| `scripts/generate-report.sh` | geração de relatório a partir das evidências |
+| `templates/` | `spack.yaml`, `CLUSTER-INVENTORY.md`, `VALIDATION-REPORT.md`, `INSTALLATION-LOG.md`, `PROJECT-STATUS.md`, `HANDOFF.md` |
+| `references/` | descoberta de pacotes, compiladores e variantes, MPI/OpenMP/CUDA, integração com Slurm, validação, segurança e aprovação, reprodutibilidade, handoff |
+| `profiles/` | perfis de cluster prontos (`generic-hpc`, `escola-de-sagres`) |
+
+### `slurm-job-assistant`
+
+Converte um requisito computacional em job reprodutível, validado e documentado, em uma
+pasta de job com submissão em rascunho, decisões registradas, manifesto de execução e
+handoff.
+
+- **Classificação de informação:** VERIFICADO, FORNECIDO, ESTIMADO ou DESCONHECIDO —
+  estimativa nunca vira fato por repetição.
+- **Modelos de execução:** CPU single, OpenMP, MPI, MPI+OpenMP, CUDA, multi-GPU, Python,
+  job array, dependência entre jobs e interativo.
+- **Gates A0–A7:** requisitos, caracterização do cluster, plano de recursos, criação dos
+  arquivos, alteração de arquivo existente, validação remota, `sbatch` e `scancel`.
+- **Segurança:** nada de `sbatch`, `srun`, `scancel` ou remoção de arquivos sem
+  autorização específica; proibido mascarar erro removendo `set -euo pipefail`.
+
+```mermaid
+flowchart TB
+    C["F0 Contexto e requisitos"] --> P["F2 Perfil do cluster"]
+    P --> M["F3 Modelo de execucao<br/>CPU, GPU, MPI, array"]
+    M --> G["F4 sbatch.slurm em rascunho<br/>campos PREENCHER e hipoteses"]
+    G --> S["F5 Validacao estatica<br/>sem submeter"]
+    S --> X["F6 Execucao autorizada<br/>manifesto previsto vs medido"]
+```
+
+| Recurso | Conteúdo |
+|---|---|
+| `scripts/validate-sbatch.sh` | validação estática de diretivas; nunca executa `sbatch` |
+| `scripts/inspect-job.sh` | inspeção somente leitura de job |
+| `scripts/generate-manifest.py` | manifesto de execução a partir das evidências |
+| `templates/` | `sbatch.slurm`, `README.md`, `STATUS.md`, `DECISIONS.md`, `HANDOFF.md`, `execution-manifest.md`, `.gitignore` e `cluster-profile/*.yaml` |
+| `references/` | boas práticas de sbatch, descoberta de cluster, estimativa de recursos, CPU/GPU/MPI, armazenamento e cotas, diagnóstico, reprodutibilidade, job arrays, checkpoint e retomada |
+| `tests/` | cenários de aceitação (`cpu-single`, `mpi`, `gpu-cuda`, `job-array`, `python`, `handoff-continuity`, `safety-no-submit`) e testes de templates, sintaxe e `.gitignore` |
+
+### Como as duas se encaixam
+
+```mermaid
+sequenceDiagram
+    participant U as Usuario
+    participant A as Agente
+    participant SP as Spack
+    participant SL as Slurm
+    U->>A: objetivo cientifico e cluster
+    A->>SP: inventario e plano de ambiente
+    SP-->>A: spack.yaml e spack.lock
+    A->>SL: job apontando para o ambiente do lock
+    SL-->>A: JobID, tempo e memoria
+    A-->>U: validacao, manifesto e handoff
+```
+
+O Spack resolve o "o quê roda" (bibliotecas, compilador, versões); o Slurm resolve o
+"onde e como roda" (partição, recursos, tempo, paralelismo). O `spack.lock` é o contrato
+entre os dois: o job carrega o ambiente fixado, não reconcilia dependências no nó de
+cálculo.
+
 ## Como usar
 
 **Em um projeto:** copie (ou crie um symlink de) a pasta da skill para uma destas localizações:
