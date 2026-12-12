@@ -1,14 +1,14 @@
 # HANDOFF — skills-agents
 
 > Última atualização: **2026-12-12**
-> Estado geral: 7 skills + 5 agentes em `.github/agents/`; `docs/` e agentes ainda **não commitados**.
+> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; atualização do `README.md` pendente de commit.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
 
 - Repositório: `skills-agents` — https://github.com/wvianna/skills-agents
 - Diretório local: `/home/william.vianna/spack/env-skill`
-- Branch: `master` (HEAD `a6a8574`, sincronizado com `origin/master`)
+- Branch: `master` (HEAD `7945403`, 1 commit à frente de `origin/master`)
 - Responsável: William da Silva Vianna
 
 ## 2. Objetivo do usuário
@@ -19,9 +19,9 @@ Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, docu
 
 | ID | Requisito | Status |
 |---|---|---|
-| R-001 | Criar `.gitignore` adequado ao conteúdo do repo | CONCLUÍDO (não commitado) |
-| R-002 | Criar `README.md` descrevendo estrutura e skills | CONCLUÍDO (não commitado) |
-| R-003 | Definir licença MIT | CONCLUÍDO (não commitado) |
+| R-001 | Criar `.gitignore` adequado ao conteúdo do repo | CONCLUÍDO |
+| R-002 | Criar `README.md` descrevendo estrutura e skills | CONCLUÍDO |
+| R-003 | Definir licença MIT | CONCLUÍDO |
 | R-004 | Documentar a diferença entre `.github/` e `.agents/` | CONCLUÍDO (no README) |
 
 ## 4. Estrutura do repositório
@@ -32,6 +32,10 @@ Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, docu
                   #   monografia-engenharia-latex, ai-prompt-engineering-safety-review
 .agents/skills/   # 3 skills: spack-hpc-environment, convert-documents-to-markdown,
                   #             slurm-job-assistant
+.github/agents/   # 5 perfis: 00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor
+.github/copilot-instructions.md   # regras comuns dos agentes
+docs/             # memoriais de criação e relatório de implementação
+images/           # QR code usado no README
 ```
 
 Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `description`) e, opcionalmente, `references/`, `rules/`, `templates/`, `workflows/`, `scripts/`, `profiles/`.
@@ -41,7 +45,7 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 | Arquivo | Papel |
 |---|---|
 | `.gitignore` | ignora lixo de SO/editor, `.copilot/`, `.claude/`, artefatos LaTeX, `__pycache__`, `node_modules`, restos de build Spack |
-| `README.md` | propósito, estrutura, comparação `.github/` vs `.agents/`, tabela das 6 skills, como instalar (projeto e usuário), convenções, licença |
+| `README.md` | propósito, estrutura, comparação `.github/` vs `.agents/`, tabelas das skills, instalação (projeto e usuário), agentes de HPC com diagramas, documentação interna, convenções, licença |
 | `LICENSE` | texto MIT, copyright 2026 William da Silva Vianna |
 | `HANDOFF.md` | este arquivo |
 | `.agents/skills/slurm-job-assistant/` | skill de jobs Slurm (41 arquivos) |
@@ -53,15 +57,15 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 
 | ID | Pendência | Observação |
 |---|---|---|
-| P-001 | `git add` + commit (inclui `docs/` e a skill) | `git status` mostra `?? .agents/skills/slurm-job-assistant/`, `?? .github/skills/slurm-job-assistant`, `?? docs/` |
-| P-002 | Enviar o commit (`git push`) | branch `master` está sincronizada com `origin/master` antes do commit |
+| P-001 | Commitar a atualização do `README.md` | única alteração pendente no working tree |
+| P-002 | Enviar o commit (`git push`) | `master` está 1 commit à frente de `origin/master` |
 | P-003 | Adicionar cabeçalho de licença nos `SKILL.md` | opcional, não solicitado |
 | P-004 | Definir licença dos templates de terceiros, se houver | não verificada a origem de cada skill |
 | P-005 | Executar os 11 cenários de `tests/scenarios/` | comportamento agêntico; nenhum executado |
 | P-006 | Preencher perfil real em `profiles/` | depende de descoberta read-only autorizada |
 | P-007 | Validar `sbatch --test-only` com autorização | Gate A5 |
 | P-008 | Confirmar os 5 agentes no seletor do VS Code | `.github/agents/*.agent.md`; frontmatter validado por `yaml.safe_load` |
-| P-009 | Registrar a arquitetura dos agentes em `agents.md` | opcional; hoje está no README, seção "Agentes de IA para HPC" |
+| P-009 | Registrar a arquitetura dos agentes em `agents.md` | CONCLUÍDO no README, seção "Agentes de IA para HPC"; não há `agents.md` separado |
 
 ## 7. Notas para quem continuar
 
@@ -71,9 +75,11 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 - `slurm-job-assistant` é canônica em `.agents/skills/` e exposta por symlink em `.github/skills/`.
 - Tutorial de referência clonado em `~/spack/tutorial-slurm-benchmarks-cpuXgpu` (fora do repo); o `AGENTS.md` dele trata de ESP8266, não do tutorial Slurm.
 - Os testes da skill usam `mktemp` e não escrevem no repositório.
-- Idioma do repositório: português (pt-BR).- Agentes: `.github/agents/` (00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor).
+- Idioma do repositório: português (pt-BR).
+- Agentes: `.github/agents/` (00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor).
 - Regras comuns dos agentes: `.github/copilot-instructions.md`; não duplicar nos perfis.
 - Arquitetura e diagramas dos agentes: README, seção "Agentes de IA para HPC".
+
 ## 8. Verificação rápida do estado
 
 ```bash

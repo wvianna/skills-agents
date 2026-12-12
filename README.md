@@ -2,17 +2,23 @@
 
 [<img src="images/qrcode.png" alt="QR code para https://github.com/wvianna/skills-agents" width="160" align="right">](https://github.com/wvianna/skills-agents)
 
-Coleção de **skills para agentes de IA** (GitHub Copilot, Claude Code e compatíveis com o formato `SKILL.md`). Cada skill empacota instruções, regras, templates e scripts para que o agente execute uma tarefa especializada com consistência.
+Coleção de **skills e agentes para agentes de IA** (GitHub Copilot, Claude Code e compatíveis com o formato `SKILL.md`). Cada skill empacota instruções, regras, templates e scripts para que o agente execute uma tarefa especializada com consistência. Os perfis em `.github/agents/` orquestram essas skills em tarefas de HPC com várias etapas.
 
 Repositório: <https://github.com/wvianna/skills-agents>
 
 ## Estrutura
 
 ```
-.github/skills/   # skills consumidas pelo GitHub Copilot (VS Code / GitHub)
-.agents/skills/   # skills consumidas por agentes que leem .agents/skills
-.github/agents/   # perfis de agentes especializados (VS Code)
+.github/skills/       # skills consumidas pelo GitHub Copilot (VS Code / GitHub)
+.agents/skills/       # skills consumidas por agentes que leem .agents/skills
+.github/agents/       # 5 perfis de agentes de HPC
+.github/copilot-instructions.md   # regras comuns dos agentes
+HANDOFF.md            # estado e continuidade entre sessões
+docs/                 # memoriais de criação e relatório de implementação
+images/               # imagens usadas neste README
 ```
+
+Na raiz ficam também `README.md`, `LICENSE` (MIT) e `.gitignore`.
 
 Cada skill é uma pasta com `SKILL.md` (frontmatter YAML com `name` e `description`) e, quando necessário, subpastas `references/`, `rules/`, `templates/`, `workflows/`, `scripts/` e `profiles/` carregadas sob demanda.
 
@@ -41,6 +47,7 @@ Consequência: uma skill em `.github/skills/` não é vista automaticamente por 
 | `artigo-cientifico-latex` | Produzir, revisar e compilar artigos científicos em LaTeX (BibTeX/BibLaTeX), com rigor metodológico e referências verificáveis. |
 | `monografia-engenharia-latex` | Produzir e revisar monografias de Engenharia: ABNT, evidências verificáveis, diagramas Mermaid e projeto LaTeX compilável para PDF. |
 | `ai-prompt-engineering-safety-review` | Revisar prompts quanto a segurança, viés, vulnerabilidades e eficácia, com recomendações e metodologia de teste. |
+| `slurm-job-assistant` | *symlink* para `.agents/skills/slurm-job-assistant`, para descoberta direta pelo Copilot. |
 
 ### `.agents/skills/`
 
@@ -55,8 +62,7 @@ Consequência: uma skill em `.github/skills/` não é vista automaticamente por 
 As duas skills de HPC são complementares: o **Spack** entrega o ambiente reprodutível
 (`spack.yaml` + `spack.lock`) e o **Slurm** entrega o job que executa nesse ambiente.
 Ambas trabalham por gates de aprovação e não executam ação irreversível sem autorização
-explícita do usuário. A `slurm-job-assistant` também tem cópia em `.github/skills/` para
-descoberta direta pelo Copilot.
+explícita do usuário.
 
 ### `spack-hpc-environment`
 
@@ -88,7 +94,7 @@ flowchart TB
 | `scripts/inspect-spack.sh` | inventário do Spack, compiladores, externos e árvore de instalação |
 | `scripts/validate-environment.sh` | validação do ambiente instalado |
 | `scripts/generate-report.sh` | geração de relatório a partir das evidências |
-| `templates/` | `spack.yaml`, `CLUSTER-INVENTORY.md`, `VALIDATION-REPORT.md`, `INSTALLATION-LOG.md`, `PROJECT-STATUS.md`, `HANDOFF.md` |
+| `templates/` | `spack.yaml`, `CLUSTER-INVENTORY.md`, `VALIDATION-REPORT.md`, `INSTALLATION-LOG.md`, `PROJECT-STATUS.md`, `HANDOFF.md`, `README.md` e `.gitignore` |
 | `references/` | descoberta de pacotes, compiladores e variantes, MPI/OpenMP/CUDA, integração com Slurm, validação, segurança e aprovação, reprodutibilidade, handoff |
 | `profiles/` | perfis de cluster prontos (`generic-hpc`, `escola-de-sagres`) |
 
@@ -123,7 +129,7 @@ flowchart TB
 | `scripts/generate-manifest.py` | manifesto de execução a partir das evidências |
 | `templates/` | `sbatch.slurm`, `README.md`, `STATUS.md`, `DECISIONS.md`, `HANDOFF.md`, `execution-manifest.md`, `.gitignore` e `cluster-profile/*.yaml` |
 | `references/` | boas práticas de sbatch, descoberta de cluster, estimativa de recursos, CPU/GPU/MPI, armazenamento e cotas, diagnóstico, reprodutibilidade, job arrays, checkpoint e retomada |
-| `tests/` | cenários de aceitação (`cpu-single`, `mpi`, `gpu-cuda`, `job-array`, `python`, `handoff-continuity`, `safety-no-submit`) e testes de templates, sintaxe e `.gitignore` |
+| `tests/` | 11 cenários de aceitação (`cpu-single`, `cpu-openmp`, `mpi`, `gpu-cuda`, `job-array`, `python`, `handoff-continuity`, `safety-no-submit`, `incomplete-requirements`, `preexisting-workspace`, `unknown-cluster`) e testes de templates, sintaxe e `.gitignore` |
 
 ### Como as duas se encaixam
 
@@ -228,6 +234,21 @@ versionar o repositório.
 ```
 
 O agente seleciona a skill pela `description` do frontmatter — descrições devem listar os gatilhos (palavras e situações) em que a skill deve ser acionada.
+
+**Agentes:** os perfis de `.github/agents/` são específicos deste repositório. Para levar o mesmo fluxo a outro projeto, copie `.github/agents/` e `.github/copilot-instructions.md` junto com as skills que eles referenciam.
+
+## Documentação
+
+O diretório `docs/` guarda o histórico de criação, não instruções de uso:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `docs/memorial-criacao-agentes.md` | prompt de criação dos 5 perfis de agentes em `.github/agents/` |
+| `docs/memorial-criacao-skill-spack.md` | memorial de criação da skill `spack-hpc-environment` |
+| `docs/memorial-skill.md` | memorial de criação da skill `slurm-job-assistant` |
+| `docs/SKILL_IMPLEMENTATION_REPORT.md` | relatório de implementação da `slurm-job-assistant` |
+
+O estado corrente do trabalho e a próxima ação ficam em `HANDOFF.md`, não em `docs/`.
 
 ## Convenções
 
