@@ -1,7 +1,7 @@
 # HANDOFF — skills-agents
 
-> Última atualização: **2026-12-11 12:00**
-> Estado geral: 7 skills no repositório; `slurm-job-assistant` validada estaticamente (91/91); `docs/` ainda **não commitado**.
+> Última atualização: **2026-12-12**
+> Estado geral: 7 skills + 5 agentes em `.github/agents/`; `docs/` e agentes ainda **não commitados**.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
@@ -60,6 +60,8 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 | P-005 | Executar os 11 cenários de `tests/scenarios/` | comportamento agêntico; nenhum executado |
 | P-006 | Preencher perfil real em `profiles/` | depende de descoberta read-only autorizada |
 | P-007 | Validar `sbatch --test-only` com autorização | Gate A5 |
+| P-008 | Confirmar os 5 agentes no seletor do VS Code | `.github/agents/*.agent.md`; frontmatter validado por `yaml.safe_load` |
+| P-009 | Registrar a arquitetura dos agentes em `agents.md` | opcional; hoje está no README, seção "Agentes de IA para HPC" |
 
 ## 7. Notas para quem continuar
 
@@ -69,8 +71,9 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 - `slurm-job-assistant` é canônica em `.agents/skills/` e exposta por symlink em `.github/skills/`.
 - Tutorial de referência clonado em `~/spack/tutorial-slurm-benchmarks-cpuXgpu` (fora do repo); o `AGENTS.md` dele trata de ESP8266, não do tutorial Slurm.
 - Os testes da skill usam `mktemp` e não escrevem no repositório.
-- Idioma do repositório: português (pt-BR).
-
+- Idioma do repositório: português (pt-BR).- Agentes: `.github/agents/` (00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor).
+- Regras comuns dos agentes: `.github/copilot-instructions.md`; não duplicar nos perfis.
+- Arquitetura e diagramas dos agentes: README, seção "Agentes de IA para HPC".
 ## 8. Verificação rápida do estado
 
 ```bash
