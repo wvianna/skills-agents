@@ -1,7 +1,7 @@
 # HANDOFF — skills-agents
 
 > Última atualização: **2026-12-13**
-> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; working tree com a regra "não inventar / perguntar" e a exposição da skill `convert-documents-to-markdown` em `.github/skills/` (symlink) + `INSTALL.md` local.
+> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commits `74f7c8e` (regra "não inventar / perguntar") e `b75a402` (skill `convert-documents-to-markdown` exposta em `.github/skills/` + `INSTALL.md`), sincronizados com `origin/master`.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
@@ -59,8 +59,8 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 
 | ID | Pendência | Observação |
 |---|---|---|
-| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md`, os 5 agentes, o symlink de `convert-documents-to-markdown` e o `INSTALL.md` | alterações pendentes no working tree |
-| P-002 | Enviar o commit (`git push`) | `master` está 1 commit à frente de `origin/master` |
+| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md`, os 5 agentes, o symlink de `convert-documents-to-markdown` e o `INSTALL.md` | CONCLUÍDO nos commits `74f7c8e` e `b75a402` |
+| P-002 | Enviar o commit (`git push`) | CONCLUÍDO — `master` e `origin/master` em `b75a402` |
 | P-003 | Adicionar cabeçalho de licença nos `SKILL.md` | opcional, não solicitado |
 | P-004 | Definir licença dos templates de terceiros, se houver | não verificada a origem de cada skill |
 | P-005 | Executar os 11 cenários de `tests/scenarios/` | comportamento agêntico; nenhum executado |
