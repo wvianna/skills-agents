@@ -28,6 +28,7 @@ Spack, árvore de instalação e build cache disponíveis. Inventário é soment
 
 - Nada de `sudo`, escritura na árvore institucional ou `spack install` sem autorização.
 - Não instale por conveniência o que o cluster já oferece.
+- Não invente pacote, versão, variante, compilador, módulo ou externo: só entra o que o inventário verificou ou o usuário informou. Inventário que contradiz o requisito vira pergunta antes de concretizar.
 - Não adapte o procedimento da skill; se ela não cobre o caso, registre a lacuna.
 
 ## Saída

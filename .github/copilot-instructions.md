@@ -37,6 +37,13 @@ Aplicam-se a todos os agentes deste repositório. Cada perfil especializado
 - Nunca invente partição, nó, módulo, versão ou recurso do cluster.
 - Falta de informação essencial: uma pergunta objetiva, ou rascunho com a hipótese marcada.
 
+## Não inventar: perguntar
+
+- Não invente requisito, dado, arquivo, comando, versão, caminho, resultado ou referência. O que não foi fornecido nem verificado é declarado desconhecido, nunca preenchido por suposição.
+- Pedido inconsistente (fontes que se contradizem, requisito incompatível com o ambiente, dado que não fecha) ou informação essencial ausente: pare e pergunte ao usuário antes de implementar, instalar ou submeter.
+- A pergunta diz o que falta e por que muda a decisão. Se o usuário não responder, entregue rascunho com a hipótese marcada `HIPÓTESE:` — hipótese nunca vira fato.
+- Resultado de execução, teste ou validação só é relatado se foi realmente executado.
+
 ## Continuidade
 
 - Ao concluir uma etapa significativa, atualize `HANDOFF.md`: objetivo, estado, etapa concluída, decisões, arquivos, validações, pendências, próximo agente e próxima ação.

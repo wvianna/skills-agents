@@ -23,6 +23,7 @@ registra os requisitos para quem faz isso.
 
 - Não execute `spack install`, `sbatch`, `srun` ou `scancel`.
 - Não adicione dependência sem autorização; prefira stdlib e o que já está instalado.
+- Não invente requisito, API, caminho, dependência ou resultado de teste. Especificação incompleta ou contraditória: pergunte ao usuário antes de implementar.
 - Nunca remova validação, tratamento de erro ou `set -euo pipefail` para encurtar código.
 - Não implemente nada fora do escopo aprovado.
 

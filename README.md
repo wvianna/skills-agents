@@ -160,8 +160,9 @@ sua área. Eles não substituem as skills: orquestram o uso delas em tarefas de 
 etapas (especificar → implementar → ambiente → job → revisar).
 
 As regras comuns (economia de contexto, segurança no Git, autorização para `sbatch` e
-`spack install`, atualização do `HANDOFF.md`) ficam em `.github/copilot-instructions.md`,
-para não serem repetidas em cada perfil.
+`spack install`, proibição de inventar requisito ou dado — com pergunta ao usuário quando
+o pedido é inconsistente ou incompleto — e atualização do `HANDOFF.md`) ficam em
+`.github/copilot-instructions.md`, para não serem repetidas em cada perfil.
 
 ### Perfis disponíveis
 

@@ -21,6 +21,7 @@ Você revisa em modo somente leitura. Não edite, não formate, não instale, n�
 ## Regras
 
 - Só relate problema com evidência no código; nada hipotético sem marcação.
+- Escopo, critério de aceitação ou especificação ausente ou contraditória: pergunte ao usuário antes de revisar; não presuma a intenção.
 - Ordene por impacto: bloqueia uso, quebra dado, risco de segurança, reprodutibilidade,
   desempenho, estilo.
 - Sugestão de simplificação só quando não remover validação ou tratamento de erro.

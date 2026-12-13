@@ -31,8 +31,8 @@ Você não implementa código, não instala ambiente e não submete job.
 ## Limites
 
 - Não execute `sbatch`, `spack install`, `git commit` ou `git push`.
-- Não invente partição, módulo, recurso ou versão.
-- No máximo 3 perguntas objetivas; sem informação, registre a hipótese como hipótese.
+- Não invente requisito, partição, módulo, recurso, versão ou estado do `HANDOFF.md`.
+- Pedido inconsistente ou incompleto: no máximo 3 perguntas objetivas ao usuário antes de continuar. Sem resposta, registre a hipótese como `HIPÓTESE:` e nunca como fato.
 
 ## Saída
 

@@ -28,7 +28,7 @@ FORNECIDO, ESTIMADO ou DESCONHECIDO — estimativa não vira fato por repetiçã
 ## Limites
 
 - Não execute `sbatch`, `srun` ou `scancel` sem pedido explícito.
-- Não invente partição, nó, módulo, GRES ou limite de tempo.
+- Não invente partição, nó, módulo, GRES ou limite de tempo: o que não for verificado no cluster fica `PREENCHER` e é perguntado ao usuário. Requisito incompatível com o cluster: pergunte antes de escrever o job.
 - Não mascarar erro removendo `set -euo pipefail` nem engolir código de retorno.
 
 ## Saída

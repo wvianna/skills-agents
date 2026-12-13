@@ -1,7 +1,7 @@
 # HANDOFF — skills-agents
 
-> Última atualização: **2026-12-12**
-> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; atualização do `README.md` pendente de commit.
+> Última atualização: **2026-12-13**
+> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; working tree com a regra "não inventar / perguntar" aplicada a `copilot-instructions.md`, aos 5 agentes e ao `README.md`.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
@@ -23,6 +23,7 @@ Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, docu
 | R-002 | Criar `README.md` descrevendo estrutura e skills | CONCLUÍDO |
 | R-003 | Definir licença MIT | CONCLUÍDO |
 | R-004 | Documentar a diferença entre `.github/` e `.agents/` | CONCLUÍDO (no README) |
+| R-005 | Proibir agentes de inventar requisito/dado; perguntar ao usuário se o pedido for inconsistente ou incompleto | CONCLUÍDO (seção "Não inventar: perguntar" em `copilot-instructions.md` + regra em cada agente) |
 
 ## 4. Estrutura do repositório
 
@@ -57,7 +58,7 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 
 | ID | Pendência | Observação |
 |---|---|---|
-| P-001 | Commitar a atualização do `README.md` | única alteração pendente no working tree |
+| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md` e os 5 agentes | alterações pendentes no working tree |
 | P-002 | Enviar o commit (`git push`) | `master` está 1 commit à frente de `origin/master` |
 | P-003 | Adicionar cabeçalho de licença nos `SKILL.md` | opcional, não solicitado |
 | P-004 | Definir licença dos templates de terceiros, se houver | não verificada a origem de cada skill |
