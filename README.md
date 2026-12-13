@@ -48,13 +48,14 @@ Consequência: uma skill em `.github/skills/` não é vista automaticamente por 
 | `monografia-engenharia-latex` | Produzir e revisar monografias de Engenharia: ABNT, evidências verificáveis, diagramas Mermaid e projeto LaTeX compilável para PDF. |
 | `ai-prompt-engineering-safety-review` | Revisar prompts quanto a segurança, viés, vulnerabilidades e eficácia, com recomendações e metodologia de teste. |
 | `slurm-job-assistant` | *symlink* para `.agents/skills/slurm-job-assistant`, para descoberta direta pelo Copilot. |
+| `convert-documents-to-markdown` | *symlink* para `.agents/skills/convert-documents-to-markdown`, para descoberta direta pelo Copilot. |
 
 ### `.agents/skills/`
 
 | Skill | Para que serve |
 |---|---|
 | `spack-hpc-environment` | Planejar, construir, validar e documentar ambientes Spack reprodutíveis em clusters HPC (Slurm, CUDA, MPI, BLAS, build cache, handoff). |
-| `convert-documents-to-markdown` | Converter Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV e PDF para Markdown (GFM). |
+| `convert-documents-to-markdown` | Converter Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV e PDF para Markdown (GFM), usando a CLI `anydoc`; instalação dos conversores em `INSTALL.md` (Node 20+, PyPI, crate ou fallback `pandoc`/`libreoffice`). |
 | `slurm-job-assistant` | Planejar, preparar, validar e documentar jobs HPC no Slurm: sbatch, GPU, MPI/OpenMP, arrays, diagnóstico e reprodutibilidade. |
 
 ## Skills de HPC em detalhe

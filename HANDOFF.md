@@ -1,7 +1,7 @@
 # HANDOFF — skills-agents
 
 > Última atualização: **2026-12-13**
-> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; working tree com a regra "não inventar / perguntar" aplicada a `copilot-instructions.md`, aos 5 agentes e ao `README.md`.
+> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commit `7945403` com agentes e `docs/`; working tree com a regra "não inventar / perguntar" e a exposição da skill `convert-documents-to-markdown` em `.github/skills/` (symlink) + `INSTALL.md` local.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
@@ -24,6 +24,7 @@ Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, docu
 | R-003 | Definir licença MIT | CONCLUÍDO |
 | R-004 | Documentar a diferença entre `.github/` e `.agents/` | CONCLUÍDO (no README) |
 | R-005 | Proibir agentes de inventar requisito/dado; perguntar ao usuário se o pedido for inconsistente ou incompleto | CONCLUÍDO (seção "Não inventar: perguntar" em `copilot-instructions.md` + regra em cada agente) |
+| R-006 | Instalar no repo a skill `firecrawl/anydoc` (`convert-documents-to-markdown`) com instruções de instalação dos conversores | CONCLUÍDO — `SKILL.md` local já era idêntico ao upstream (verificado por `diff`) + linha local de ponteiro; novo symlink em `.github/skills/` e `INSTALL.md` local com as vias npx/npm/PyPI/cargo e fallback `pandoc`/`libreoffice` |
 
 ## 4. Estrutura do repositório
 
@@ -58,7 +59,7 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 
 | ID | Pendência | Observação |
 |---|---|---|
-| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md` e os 5 agentes | alterações pendentes no working tree |
+| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md`, os 5 agentes, o symlink de `convert-documents-to-markdown` e o `INSTALL.md` | alterações pendentes no working tree |
 | P-002 | Enviar o commit (`git push`) | `master` está 1 commit à frente de `origin/master` |
 | P-003 | Adicionar cabeçalho de licença nos `SKILL.md` | opcional, não solicitado |
 | P-004 | Definir licença dos templates de terceiros, se houver | não verificada a origem de cada skill |
@@ -80,6 +81,7 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 - Agentes: `.github/agents/` (00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor).
 - Regras comuns dos agentes: `.github/copilot-instructions.md`; não duplicar nos perfis.
 - Arquitetura e diagramas dos agentes: README, seção "Agentes de IA para HPC".
+- `convert-documents-to-markdown`: `SKILL.md` é o upstream `firecrawl/anydoc` **mais uma linha local** apontando `INSTALL.md` (re-aplicar após resync com o upstream); `INSTALL.md` é local (instruções de conversor). Exposição ao Copilot por symlink, igual a `slurm-job-assistant`. Nenhum conversor foi instalado nem executado nesta sessão; a máquina já tem Node v26, `pandoc` e `libreoffice`.
 
 ## 8. Verificação rápida do estado
 
