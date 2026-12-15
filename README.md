@@ -11,8 +11,9 @@ Repositório: <https://github.com/wvianna/skills-agents>
 ```
 .github/skills/       # skills consumidas pelo GitHub Copilot (VS Code / GitHub)
 .agents/skills/       # skills consumidas por agentes que leem .agents/skills
-.github/agents/       # 5 perfis de agentes de HPC
+.github/agents/       # 8 perfis de agentes de HPC
 .github/copilot-instructions.md   # regras comuns dos agentes
+AGENTS.md             # catálogo dos perfis e regras de delegação
 HANDOFF.md            # estado e continuidade entre sessões
 docs/                 # memoriais de criação e relatório de implementação
 images/               # imagens usadas neste README
@@ -163,32 +164,67 @@ etapas (especificar → implementar → ambiente → job → revisar).
 As regras comuns (economia de contexto, segurança no Git, autorização para `sbatch` e
 `spack install`, proibição de inventar requisito ou dado — com pergunta ao usuário quando
 o pedido é inconsistente ou incompleto — e atualização do `HANDOFF.md`) ficam em
-`.github/copilot-instructions.md`, para não serem repetidas em cada perfil.
+`.github/copilot-instructions.md`, para não serem repetidas em cada perfil. O catálogo
+resumido e as regras de delegação ficam em `AGENTS.md`.
 
 ### Perfis disponíveis
 
 | Arquivo | Quando usar | Ferramentas |
 |---|---|---|
-| `00-coordenador-hpc` | objetivo amplo ou que cruza áreas; decompõe o trabalho e escolhe o perfil | leitura, busca, tarefas |
-| `10-implementador-software` | escrever ou alterar código Python, C, C++, Shell, TensorFlow e testes | leitura, busca, edição, terminal |
-| `20-especialista-spack` | compilador, dependência, variante, `spack.yaml` e `spack.lock` | leitura, busca, edição, terminal |
-| `30-especialista-slurm` | `sbatch.slurm`, recursos, partição, GPU, MPI e diagnóstico de job | leitura, busca, edição, terminal |
-| `40-revisor-hpc` | revisar código, ambiente ou job com base em `git diff` | leitura, busca, terminal |
+| `00-orquestrador-hpc` | objetivo amplo ou que cruza áreas; decompõe, delega e controla gates | leitura, busca, edição (só `HANDOFF.md`), tarefas, subagentes |
+| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação e plano incremental | leitura, busca, edição, tarefas |
+| `20-especialista-spack` | compilador, dependência, variante, `spack.yaml` e `spack.lock` | leitura, busca, edição, terminal, tarefas |
+| `30-especialista-slurm` | `sbatch.slurm`, recursos, partição, GPU, MPI e diagnóstico de job | leitura, busca, edição, terminal, tarefas |
+| `40-desenvolvedor` | escrever ou alterar código Python, C, C++, Shell, TensorFlow | leitura, busca, edição, terminal, tarefas |
+| `50-testes-validacao` | testes unitários, de integração e de aceitação; evidências | leitura, busca, edição, terminal, tarefas |
+| `60-documentador-tecnico` | README, documentação técnica e diagramas | leitura, busca, edição, tarefas |
+| `70-revisor-seguranca` | revisar código, ambiente, job ou documentação via `git diff` | leitura, busca, terminal, tarefas |
 
 ### Fluxo de uma tarefa
 
 ```mermaid
 flowchart TB
-    C["00 Coordenador<br/>objetivo, escopo e perfil"] --> I["10 Implementador<br/>codigo e testes"]
-    I --> S["20 Spack<br/>ambiente e lock"]
-    S --> L["30 Slurm<br/>sbatch e execucao"]
-    L --> R["40 Revisor<br/>leitura e git diff"]
-    R --> H["HANDOFF.md<br/>estado e proxima acao"]
+    U["Pedido do usuario"] --> O["00 Orquestrador HPC<br/>le HANDOFF e define criterios"]
+    O --> Q{"Qual perfil a etapa exige?"}
+    Q -->|requisitos e escopo| P["10 Planejador SDD"]
+    Q -->|codigo| D["40 Desenvolvedor"]
+    Q -->|ambiente| S["20 Especialista Spack"]
+    Q -->|execucao| L["30 Especialista Slurm"]
+    Q -->|evidencias| T["50 Testes e Validacao"]
+    Q -->|documentacao| C["60 Documentador Tecnico"]
+    Q -->|revisao| R["70 Revisor de Seguranca"]
+    P --> E["Retorno em 5 campos<br/>resultado, arquivos, verificacoes,<br/>pendencias, proxima acao"]
+    D --> E
+    S --> E
+    L --> E
+    T --> E
+    C --> E
+    R --> E
+    E --> G{"A acao exige<br/>aprovacao explicita?"}
+    G -->|sim| A["Aguarda o usuario aprovar"]
+    G -->|nao| X["Registra em HANDOFF.md<br/>e passa para a proxima etapa"]
+    A --> X
 ```
 
-O coordenador entrega uma etapa por vez. Quem implementa registra os requisitos de
-ambiente; quem monta o ambiente entrega o comando de ativação; quem escreve o job parte
-do `spack.lock`; quem revisa não altera nada.
+O orquestrador entrega uma etapa por vez e convoca só o perfil necessário. Quem
+implementa registra os requisitos de ambiente; quem monta o ambiente entrega o comando
+de ativação; quem escreve o job parte do `spack.lock`; quem valida exige evidência;
+quem revisa não altera nada.
+
+### Gates de aprovação
+
+Operação de impacto não passa por delegação automática: o orquestrador para e pede
+autorização explícita do usuário.
+
+```mermaid
+flowchart TB
+    T["Etapa do especialista"] --> G{"Operacao de impacto?"}
+    G -->|nao| OK["Segue o fluxo normal"]
+    G -->|sim| R["Alterar arquitetura, instalar em ambiente compartilhado,<br/>comando no cluster, sbatch ou scancel,<br/>apagar ou sobrescrever dados, config global"]
+    R --> A["Pergunta ao usuario"]
+    A -->|aprovado| OK
+    A -->|negado| STOP["Registra a negativa no HANDOFF.md<br/>e para a etapa"]
+```
 
 ### Continuidade entre sessões
 
@@ -197,7 +233,7 @@ A conversa anterior não é fonte de contexto. O estado vive em `HANDOFF.md`.
 ```mermaid
 sequenceDiagram
     participant U as Usuario
-    participant C as Coordenador
+    participant C as Orquestrador
     participant E as Especialista
     participant H as HANDOFF
     U->>C: objetivo da tarefa
@@ -212,7 +248,7 @@ Regra prática: se a informação não estiver no `HANDOFF.md`, ela se perde.
 ### Como selecionar um agente no VS Code
 
 1. Abra o chat do Copilot e escolha o seletor de agente no campo de mensagem.
-2. Selecione `00 Coordenador HPC` para começar; os demais aparecem na mesma lista.
+2. Selecione `00 Orquestrador HPC` para começar; os demais aparecem na mesma lista.
 3. Descreva o objetivo; o coordenador indica o próximo perfil, ou selecione-o direto.
 
 Os perfis vivem no workspace (`.github/agents/`), então são compartilhados pelo time ao
@@ -237,7 +273,7 @@ versionar o repositório.
 
 O agente seleciona a skill pela `description` do frontmatter — descrições devem listar os gatilhos (palavras e situações) em que a skill deve ser acionada.
 
-**Agentes:** os perfis de `.github/agents/` são específicos deste repositório. Para levar o mesmo fluxo a outro projeto, copie `.github/agents/` e `.github/copilot-instructions.md` junto com as skills que eles referenciam.
+**Agentes:** os perfis de `.github/agents/` são específicos deste repositório. Para levar o mesmo fluxo a outro projeto, copie `.github/agents/`, `.github/copilot-instructions.md` e `AGENTS.md` junto com as skills que eles referenciam.
 
 ## Documentação
 
@@ -245,7 +281,7 @@ O diretório `docs/` guarda o histórico de criação, não instruções de uso:
 
 | Arquivo | Conteúdo |
 |---|---|
-| `docs/memorial-criacao-agentes.md` | prompt de criação dos 5 perfis de agentes em `.github/agents/` |
+| `docs/memorial-equipe-agentes-hpc.md` | prompt de criação da equipe de 8 perfis em `.github/agents/` |
 | `docs/memorial-criacao-skill-spack.md` | memorial de criação da skill `spack-hpc-environment` |
 | `docs/memorial-skill.md` | memorial de criação da skill `slurm-job-assistant` |
 | `docs/SKILL_IMPLEMENTATION_REPORT.md` | relatório de implementação da `slurm-job-assistant` |

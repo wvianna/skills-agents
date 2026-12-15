@@ -1,7 +1,7 @@
 # HANDOFF — skills-agents
 
-> Última atualização: **2026-12-13**
-> Estado geral: 7 skills + 5 agentes em `.github/agents/`; commits `74f7c8e` (regra "não inventar / perguntar") e `b75a402` (skill `convert-documents-to-markdown` exposta em `.github/skills/` + `INSTALL.md`), sincronizados com `origin/master`.
+> Última atualização: **2026-12-15**
+> Estado geral: equipe de 8 agentes de HPC em `.github/agents/` criada conforme `docs/memorial-equipe-agentes-hpc.md`, com `AGENTS.md` novo, `README.md` atualizado e symlink de `slurm-job-assistant` restaurado em `.github/skills/`. Alterações ainda **não commitadas**.
 > Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
 
 ## 1. Identificação
@@ -25,35 +25,48 @@ Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, docu
 | R-004 | Documentar a diferença entre `.github/` e `.agents/` | CONCLUÍDO (no README) |
 | R-005 | Proibir agentes de inventar requisito/dado; perguntar ao usuário se o pedido for inconsistente ou incompleto | CONCLUÍDO (seção "Não inventar: perguntar" em `copilot-instructions.md` + regra em cada agente) |
 | R-006 | Instalar no repo a skill `firecrawl/anydoc` (`convert-documents-to-markdown`) com instruções de instalação dos conversores | CONCLUÍDO — `SKILL.md` local já era idêntico ao upstream (verificado por `diff`) + linha local de ponteiro; novo symlink em `.github/skills/` e `INSTALL.md` local com as vias npx/npm/PyPI/cargo e fallback `pandoc`/`libreoffice` |
+| R-007 | Criar a equipe de agentes HPC conforme `docs/memorial-equipe-agentes-hpc.md` (8 perfis, gates, leitura seletiva, `AGENTS.md`) | CONCLUÍDO — 8 perfis em `.github/agents/`, `AGENTS.md` criado, `README.md` atualizado, symlink `slurm-job-assistant` restaurado |
 
 ## 4. Estrutura do repositório
 
 ```
 .github/skills/   # 4 skills + symlink slurm-job-assistant
                   #   sdd-software, artigo-cientifico-latex,
-                  #   monografia-engenharia-latex, ai-prompt-engineering-safety-review
+                  #   monografia-engenharia-latex, ai-prompt-engineering-safety-review,
+                  #   convert-documents-to-markdown (symlink), slurm-job-assistant (symlink)
 .agents/skills/   # 3 skills: spack-hpc-environment, convert-documents-to-markdown,
                   #             slurm-job-assistant
-.github/agents/   # 5 perfis: 00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor
+.github/agents/   # 8 perfis: 00 orquestrador, 10 planejador SDD, 20 Spack, 30 Slurm,
+                  #             40 desenvolvedor, 50 testes/validacao, 60 documentador,
+                  #             70 revisor/seguranca
 .github/copilot-instructions.md   # regras comuns dos agentes
+AGENTS.md         # catálogo dos perfis e regras de delegação
+HANDOFF.md        # estado e continuidade entre sessões
 docs/             # memoriais de criação e relatório de implementação
 images/           # QR code usado no README
 ```
 
 Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `description`) e, opcionalmente, `references/`, `rules/`, `templates/`, `workflows/`, `scripts/`, `profiles/`.
 
-## 5. Arquivos criados nesta sessão
+## 5. Arquivos criados/alterados nesta sessão
 
 | Arquivo | Papel |
 |---|---|
-| `.gitignore` | ignora lixo de SO/editor, `.copilot/`, `.claude/`, artefatos LaTeX, `__pycache__`, `node_modules`, restos de build Spack |
-| `README.md` | propósito, estrutura, comparação `.github/` vs `.agents/`, tabelas das skills, instalação (projeto e usuário), agentes de HPC com diagramas, documentação interna, convenções, licença |
-| `LICENSE` | texto MIT, copyright 2026 William da Silva Vianna |
-| `HANDOFF.md` | este arquivo |
-| `.agents/skills/slurm-job-assistant/` | skill de jobs Slurm (41 arquivos) |
-| `.github/skills/slurm-job-assistant` | symlink para a skill em `.agents/` |
-| `docs/memorial-skill.md` | especificação da skill (não commitado) |
-| `docs/SKILL_IMPLEMENTATION_REPORT.md` | relatório de implementação |
+| `.github/agents/00-orquestrador-hpc.agent.md` | orquestra etapas, delega subagentes, controla gates e grava `HANDOFF.md` |
+| `.github/agents/10-planejador-sdd.agent.md` | requisitos, escopo e critérios via `sdd-software` |
+| `.github/agents/20-especialista-spack.agent.md` | ambiente Spack reprodutível via `spack-hpc-environment` |
+| `.github/agents/30-especialista-slurm.agent.md` | recursos e `sbatch` via `slurm-job-assistant` |
+| `.github/agents/40-desenvolvedor.agent.md` | implementação do escopo aprovado |
+| `.github/agents/50-testes-validacao.agent.md` | testes e evidências local/simulado/cluster |
+| `.github/agents/60-documentador-tecnico.agent.md` | README e documentação técnica |
+| `.github/agents/70-revisor-seguranca.agent.md` | revisão somente leitura via `git diff` |
+| `AGENTS.md` | catálogo dos 8 perfis, delegação, gates e regras de contexto |
+| `README.md` | estrutura, tabela de perfis, fluxo Mermaid e documentação atualizados |
+| `.github/skills/slurm-job-assistant` | symlink restaurado para `.agents/skills/slurm-job-assistant` |
+
+Arquivos deletados no working tree pelo usuário (não recriados): os 5 perfis antigos
+(`00-coordenador-hpc`, `10-implementador-software`, `40-revisor-hpc` etc.) e
+`docs/memorial-criacao-agentes.md`.
 
 ## 6. Pendências
 
@@ -66,8 +79,9 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 | P-005 | Executar os 11 cenários de `tests/scenarios/` | comportamento agêntico; nenhum executado |
 | P-006 | Preencher perfil real em `profiles/` | depende de descoberta read-only autorizada |
 | P-007 | Validar `sbatch --test-only` com autorização | Gate A5 |
-| P-008 | Confirmar os 5 agentes no seletor do VS Code | `.github/agents/*.agent.md`; frontmatter validado por `yaml.safe_load` |
-| P-009 | Registrar a arquitetura dos agentes em `agents.md` | CONCLUÍDO no README, seção "Agentes de IA para HPC"; não há `agents.md` separado |
+| P-008 | Confirmar os 8 agentes no seletor do VS Code | `.github/agents/*.agent.md`; validar frontmatter com `yaml.safe_load` |
+| P-009 | Registrar a arquitetura dos agentes em `agents.md` | CONCLUÍDO em `AGENTS.md` (catálogo) e no README |
+| P-010 | Commitar a nova equipe (`AGENTS.md`, 8 agentes, `README.md`, `HANDOFF.md`, symlink) | aguarda pedido explícito do usuário |
 
 ## 7. Notas para quem continuar
 
@@ -78,8 +92,8 @@ Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `descripti
 - Tutorial de referência clonado em `~/spack/tutorial-slurm-benchmarks-cpuXgpu` (fora do repo); o `AGENTS.md` dele trata de ESP8266, não do tutorial Slurm.
 - Os testes da skill usam `mktemp` e não escrevem no repositório.
 - Idioma do repositório: português (pt-BR).
-- Agentes: `.github/agents/` (00 coordenador, 10 implementador, 20 Spack, 30 Slurm, 40 revisor).
-- Regras comuns dos agentes: `.github/copilot-instructions.md`; não duplicar nos perfis.
+- Agentes: `.github/agents/` (00 orquestrador, 10 planejador SDD, 20 Spack, 30 Slurm, 40 desenvolvedor, 50 testes/validação, 60 documentador, 70 revisor/segurança). O gestor de gates está incorporado ao `00-orquestrador-hpc`.
+- Regras comuns dos agentes: `.github/copilot-instructions.md`; catálogo e delegação: `AGENTS.md`; não duplicar nos perfis.
 - Arquitetura e diagramas dos agentes: README, seção "Agentes de IA para HPC".
 - `convert-documents-to-markdown`: `SKILL.md` é o upstream `firecrawl/anydoc` **mais uma linha local** apontando `INSTALL.md` (re-aplicar após resync com o upstream); `INSTALL.md` é local (instruções de conversor). Exposição ao Copilot por symlink, igual a `slurm-job-assistant`. Nenhum conversor foi instalado nem executado nesta sessão; a máquina já tem Node v26, `pandoc` e `libreoffice`.
 
