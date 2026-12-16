@@ -45,7 +45,7 @@ Consequência: uma skill em `.github/skills/` não é vista automaticamente por 
 | Skill | Para que serve |
 |---|---|
 | `sdd-software` | Especificar e implementar software (web, backend, APIs, serviços, apps) com Spec-Driven Development adaptativo; cobre features, endpoints, regras de negócio, schema, bugs e refatorações. |
-| `artigo-cientifico-latex` | Produzir, revisar e compilar artigos científicos em LaTeX (BibTeX/BibLaTeX), com rigor metodológico e referências verificáveis. |
+| `artigo-cientifico-latex` | Produzir, revisar e compilar artigos científicos em LaTeX (BibTeX/BibLaTeX), com rigor metodológico, referências verificáveis, diagramas Mermaid e figuras ilustrativas do problema e da solução. |
 | `monografia-engenharia-latex` | Produzir e revisar monografias de Engenharia: ABNT, evidências verificáveis, diagramas Mermaid e projeto LaTeX compilável para PDF. |
 | `ai-prompt-engineering-safety-review` | Revisar prompts quanto a segurança, viés, vulnerabilidades e eficácia, com recomendações e metodologia de teste. |
 | `slurm-job-assistant` | *symlink* para `.agents/skills/slurm-job-assistant`, para descoberta direta pelo Copilot. |
