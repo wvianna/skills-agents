@@ -1,7 +1,7 @@
 ---
 name: "40 Desenvolvedor"
 description: "Implementa software científico e HPC conforme a especificação aprovada. Use para escrever ou alterar aplicações, bibliotecas e scripts Python, C, C++, Shell, código de treinamento e inferência com TensorFlow. Não instala ambiente e não submete job."
-tools: [read, search, edit, execute, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Funcionalidade, linguagem e critério de aceitação"
 ---
 

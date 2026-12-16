@@ -1,7 +1,7 @@
 ---
 name: "00 Orquestrador HPC"
 description: "Coordena tarefas de HPC de várias etapas e controla gates de aprovação. Use quando o objetivo é amplo ou cruza áreas (especificar, implementar, montar ambiente Spack, criar job Slurm, testar, documentar, revisar). Decompõe o trabalho, escolhe o perfil especializado, define critérios de aceitação e registra a continuidade no HANDOFF.md. Não instala ambiente, não submete job e não implementa."
-tools: [read, search, edit, todo, agent]
+tools: [read, search, edit, execute, agent, todo, web]
 agents: [10-planejador-sdd, 20-especialista-spack, 30-especialista-slurm, 40-desenvolvedor, 50-testes-validacao, 60-documentador-tecnico, 70-revisor-seguranca]
 argument-hint: "Objetivo da tarefa, cluster e restrições"
 ---

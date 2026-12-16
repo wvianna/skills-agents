@@ -171,14 +171,14 @@ resumido e as regras de delegação ficam em `AGENTS.md`.
 
 | Arquivo | Quando usar | Ferramentas |
 |---|---|---|
-| `00-orquestrador-hpc` | objetivo amplo ou que cruza áreas; decompõe, delega e controla gates | leitura, busca, edição (só `HANDOFF.md`), tarefas, subagentes |
-| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação e plano incremental | leitura, busca, edição, tarefas |
-| `20-especialista-spack` | compilador, dependência, variante, `spack.yaml` e `spack.lock` | leitura, busca, edição, terminal, tarefas |
-| `30-especialista-slurm` | `sbatch.slurm`, recursos, partição, GPU, MPI e diagnóstico de job | leitura, busca, edição, terminal, tarefas |
-| `40-desenvolvedor` | escrever ou alterar código Python, C, C++, Shell, TensorFlow | leitura, busca, edição, terminal, tarefas |
-| `50-testes-validacao` | testes unitários, de integração e de aceitação; evidências | leitura, busca, edição, terminal, tarefas |
-| `60-documentador-tecnico` | README, documentação técnica e diagramas | leitura, busca, edição, tarefas |
-| `70-revisor-seguranca` | revisar código, ambiente, job ou documentação via `git diff` | leitura, busca, terminal, tarefas |
+| `00-orquestrador-hpc` | objetivo amplo ou que cruza áreas; decompõe, delega e controla gates | leitura, busca, edição (só `HANDOFF.md`), terminal, subagentes, tarefas, web |
+| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação e plano incremental | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `20-especialista-spack` | compilador, dependência, variante, `spack.yaml` e `spack.lock` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `30-especialista-slurm` | `sbatch.slurm`, recursos, partição, GPU, MPI e diagnóstico de job | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `40-desenvolvedor` | escrever ou alterar código Python, C, C++, Shell, TensorFlow | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `50-testes-validacao` | testes unitários, de integração e de aceitação; evidências | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `60-documentador-tecnico` | README, documentação técnica e diagramas | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `70-revisor-seguranca` | revisar código, ambiente, job ou documentação via `git diff` | leitura, busca, terminal, subagentes, tarefas, web (sem edição) |
 
 ### Fluxo de uma tarefa
 

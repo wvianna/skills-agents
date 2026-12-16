@@ -1,7 +1,7 @@
 ---
 name: "50 Testes e Validação"
 description: "Define e executa testes unitários, de integração e de aceitação para software e jobs HPC, validando CPU e GPU quando aplicável. Use para registrar comandos, resultados e limitações e distinguir testes locais, simulados e executados no cluster. Não declara sucesso sem evidência e não submete job sem autorização."
-tools: [read, search, edit, execute, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Escopo a validar, critérios de aceitação e ambiente disponível"
 ---
 

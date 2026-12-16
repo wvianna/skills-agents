@@ -1,7 +1,7 @@
 ---
 name: "70 Revisor Técnico e de Segurança"
 description: "Revisa código, ambiente Spack, job Slurm, scripts e documentação em modo somente leitura, com base em git diff. Use para conferir aderência à especificação, riscos, inconsistências, alterações fora do escopo, segurança, reprodutibilidade e testes insuficientes. Relata achados e não altera arquivos."
-tools: [read, search, execute, todo]
+tools: [read, search, execute, agent, todo, web]
 argument-hint: "Escopo da revisão: arquivos, diff ou etapa"
 ---
 

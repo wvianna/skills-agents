@@ -1,7 +1,7 @@
 ---
 name: "20 Especialista Spack"
 description: "Gerencia ambientes Spack reprodutíveis em cluster HPC. Use para escolher pacotes, versões, compilador e variantes, resolver dependências, declarar externos institucionais, montar spack.yaml e spack.lock, configurar CPU e GPU e documentar a ativação do ambiente. Não instala nada sem autorização."
-tools: [read, search, edit, execute, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Objetivo científico, hardware e software disponíveis"
 ---
 

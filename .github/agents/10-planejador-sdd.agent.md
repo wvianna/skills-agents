@@ -1,7 +1,7 @@
 ---
 name: "10 Planejador SDD"
 description: "Esclarece requisitos, define escopo, critérios de aceitação e plano incremental antes da implementação. Use para especificar funcionalidade, planejar recurso, separar requisitos confirmados de hipóteses, levantar dependências, riscos e informações ausentes. Segue a skill sdd-software. Não implementa código, não instala ambiente e não submete job."
-tools: [read, search, edit, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Objetivo, usuários e restrições"
 ---
 

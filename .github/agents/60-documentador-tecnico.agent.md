@@ -1,7 +1,7 @@
 ---
 name: "60 Documentador Técnico"
 description: "Mantém README.md e documentação técnica de arquitetura, instalação, configuração, execução e testes, com diagramas Mermaid quando agregam valor. Use para atualizar documentação após mudanças de código, ambiente Spack ou job Slurm, ou para converter documentos para Markdown. Evita duplicar conteúdo já documentado."
-tools: [read, search, edit, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Mudança a documentar e arquivos de referência"
 ---
 

@@ -8,14 +8,14 @@ tarefas de HPC (Spack + Slurm). Regras comuns a todos os agentes: ver
 
 | Arquivo | Responsabilidade | Skill | Ferramentas |
 |---|---|---|---|
-| `00-orquestrador-hpc` | decompõe, delega, controla gates e mantém `HANDOFF.md` | — | leitura, busca, edição (só `HANDOFF.md`), tarefas, subagentes |
-| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação, plano | `sdd-software` | leitura, busca, edição, tarefas |
-| `20-especialista-spack` | ambiente Spack reprodutível | `spack-hpc-environment` | leitura, busca, edição, terminal, tarefas |
-| `30-especialista-slurm` | recursos, `sbatch`, execução | `slurm-job-assistant` | leitura, busca, edição, terminal, tarefas |
-| `40-desenvolvedor` | implementa o escopo aprovado | `sdd-software` | leitura, busca, edição, terminal, tarefas |
-| `50-testes-validacao` | testes e evidências (local/simulado/cluster) | skills da etapa | leitura, busca, edição, terminal, tarefas |
-| `60-documentador-tecnico` | README e documentação | `convert-documents-to-markdown` | leitura, busca, edição, tarefas |
-| `70-revisor-seguranca` | revisão técnica e de segurança (só relata) | skills da etapa | leitura, busca, terminal, tarefas |
+| `00-orquestrador-hpc` | decompõe, delega, controla gates e mantém `HANDOFF.md` | — | leitura, busca, edição (só `HANDOFF.md`), terminal, subagentes, tarefas, web |
+| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação, plano | `sdd-software` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `20-especialista-spack` | ambiente Spack reprodutível | `spack-hpc-environment` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `30-especialista-slurm` | recursos, `sbatch`, execução | `slurm-job-assistant` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `40-desenvolvedor` | implementa o escopo aprovado | `sdd-software` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `50-testes-validacao` | testes e evidências (local/simulado/cluster) | skills da etapa | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `60-documentador-tecnico` | README e documentação | `convert-documents-to-markdown` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `70-revisor-seguranca` | revisão técnica e de segurança (só relata) | skills da etapa | leitura, busca, terminal, subagentes, tarefas, web (sem edição) |
 
 O papel de gestor de gates está incorporado ao `00-orquestrador-hpc`.
 

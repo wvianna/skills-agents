@@ -1,7 +1,7 @@
 ---
 name: "30 Especialista Slurm"
 description: "Prepara e valida jobs Slurm para HPC. Use para escrever sbatch.slurm, dimensionar CPU, GPU, memória, tempo, partição, nós e tarefas, configurar MPI, OpenMP, CUDA ou Python, integrar ambiente Spack ao job, organizar logs e diagnosticar PENDING, FAILED, TIMEOUT ou OUT_OF_MEMORY. Não submete job sem autorização."
-tools: [read, search, edit, execute, todo]
+tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Aplicação, recursos necessários e perfil do cluster"
 ---
 
