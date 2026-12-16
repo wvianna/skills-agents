@@ -12,7 +12,7 @@
 main.tex            # preâmbulo e entrada das seções
 references.bib      # referências bibliográficas
 sections/           # introduction, literature, methodology, results, discussion, conclusion
-figures/            # figuras
+figures/            # figuras (PDF/SVG/PNG); figures/mermaid/ guarda os fontes .mmd
 tables/             # tabelas
 data/               # dados experimentais
 scripts/            # scripts de geração de gráficos
@@ -23,9 +23,14 @@ build/              # PDF gerado
 - Distribuição TeX (TeX Live/MiKTeX) com `latexmk` (ou `pdflatex` + `biber`/`bibtex`).
 - Pacotes: `amsmath`, `amssymb`, `graphicx`, `booktabs`, `float`, `pgfplots`,
   `hyperref`, `cleveref` e `biblatex` (opcional, para ABNT).
+- `mermaid-cli` (`mmdc`) para renderizar os diagramas de `figures/mermaid/*.mmd`.
 
 ## Como compilar
 ```bash
+# 1) Diagramas Mermaid -> PDF
+mmdc -i figures/mermaid/<nome>.mmd -o figures/<nome>.pdf
+
+# 2) LaTeX
 latexmk -pdf -interaction=nonstopmode main.tex        # com bibtex
 latexmk -pdf -use-biber -interaction=nonstopmode main.tex  # com biblatex/biber
 ```

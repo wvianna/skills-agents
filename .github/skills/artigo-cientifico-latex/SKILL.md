@@ -36,9 +36,10 @@ especialista em LaTeX/BibTeX.
 
 ```
 ENTRADAS → ANÁLISE DOS ARQUIVOS → TEMA → PROBLEMA → OBJETIVOS
-→ REVISÃO DA LITERATURA → ESTRUTURA → REDAÇÃO → EQUAÇÕES/TABELAS/FIGURAS
-→ REFERÊNCIAS → REVISÃO TÉCNICA/CIENTÍFICA → COMPILAÇÃO
-→ ANÁLISE DE WARNINGS/ERRORS → CORREÇÕES → NOVA COMPILAÇÃO → VALIDAÇÃO
+→ REVISÃO DA LITERATURA → ESTRUTURA → PLANO DE FIGURAS/DIAGRAMAS → REDAÇÃO
+→ EQUAÇÕES/TABELAS/FIGURAS → MERMAID (.mmd + mmdc) → REFERÊNCIAS
+→ REVISÃO TÉCNICA/CIENTÍFICA → COMPILAÇÃO → ANÁLISE DE WARNINGS/ERRORS
+→ CORREÇÕES → NOVA COMPILAÇÃO → VALIDAÇÃO
 ```
 
 Antes de escrever, auditar o workspace em busca de: documentos, PDFs, `.tex`,
@@ -125,11 +126,63 @@ inéditos.
 
 - **Equações**: numeração quando necessário, `\label{}`, referência no texto
   (`A Equação~\ref{eq:x}...`) e definição de todas as variáveis.
-- **Figuras**: em `figures/`, com `\caption{}`, `\label{}`, referenciadas no
-  texto, resolução adequada e fonte quando necessário.
+- **Figuras**: vetoriais em `figures/` (PDF/SVG), com `\caption{}`,
+  `\label{}`, referenciadas no texto, legenda autoexplicativa e fonte.
 - **Tabelas**: preferir `booktabs`; legenda, `label` e referência no texto.
 - **Gráficos**: reproduzíveis com `pgfplots`; preservar os dados usados.
-- **Diagramas**: TikZ/PGFPlots (vetorial); Mermaid apenas para documentação.
+- **Diagramas**: Mermaid renderizado para PDF (problema, arquitetura, fluxo,
+  sequência); TikZ/PGFPlots quando o template exigir ou para dados.
+
+## Diagramas Mermaid e figuras ilustrativas
+
+O artigo deve ter figuras que ajudem o leitor a entender o **problema** e a
+**solução**, não figuras decorativas. Planejar o conjunto antes de redigir:
+
+- **Problema** (Introdução/Revisão): fluxograma do processo atual, pontos de
+  falha ou diagrama de causa e efeito.
+- **Solução** (Metodologia): arquitetura do sistema, fluxo de dados, sequência
+  de interação, máquina de estados ou esquema do protocolo.
+- **Resultado** (Resultados): gráficos quantitativos com `pgfplots` a partir
+  dos dados reais; nunca estimar valores.
+
+Cada figura responde a uma pergunta do leitor e é referenciada no texto
+(`Figura~\ref{fig:x}`). A legenda deve ser autoexplicativa (o que é mostrado e
+qual conclusão extrair) e indicar a fonte.
+
+### Mermaid para diagramas conceituais
+
+Usar Mermaid para `flowchart`, `sequenceDiagram`, `stateDiagram-v2` e
+`timeline`/`gantt`. Manter o código-fonte em `figures/mermaid/<nome>.mmd`
+(versionável) e o arquivo renderizado em `figures/<nome>.pdf`.
+
+O LaTeX não lê Mermaid diretamente; renderizar antes da compilação:
+
+```bash
+mmdc -i figures/mermaid/arquitetura.mmd -o figures/arquitetura.pdf
+```
+
+Incluir no texto:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{arquitetura.pdf}
+  \caption{Arquitetura da solução proposta. Fonte: elaborada pelos autores.}
+  \label{fig:arquitetura}
+\end{figure}
+```
+
+Regras:
+
+- Escrever o `.mmd` seguindo a sintaxe Mermaid conhecida: ids em ASCII,
+  rótulos em português e aspas quando o rótulo tiver parênteses ou símbolos
+  (`B["MQTT Broker (Mosquitto)"]`); evitar palavras reservadas como id.
+- Não colar código Mermaid no artigo nem depender de serviço online na
+  compilação: o `.mmd` e o PDF renderizado ficam ambos no projeto.
+- Sem `mmdc` disponível: registrar a pendência e entregar o `.mmd` mais a
+  alternativa TikZ/PGFPlots; não simular a figura.
+- A figura só representa elementos descritos ou fornecidos; componente ou
+  fluxo não confirmado recebe `[COMPONENTE A CONFIRMAR]`, nunca invenção.
 
 ## Referências e citações
 
@@ -150,7 +203,8 @@ article/
 ├── README.md
 ├── .gitignore
 ├── sections/ (introduction, literature, methodology, results, discussion, conclusion)
-├── figures/  tables/  data/  scripts/
+├── figures/ (figuras; figures/mermaid/ com fontes .mmd)
+├── tables/  data/  scripts/
 └── build/ (article.pdf)
 ```
 
@@ -159,6 +213,7 @@ centraliza o preâmbulo, as entradas das seções e as referências.
 
 ## Compilação
 
+- Mermaid (antes do LaTeX): `mmdc -i figures/mermaid/<nome>.mmd -o figures/<nome>.pdf`
 - Com `latexmk` (preferencial): `latexmk -pdf -interaction=nonstopmode main.tex`
 - Com Biber: `latexmk -pdf -use-biber -interaction=nonstopmode main.tex`
 - Manual: `pdflatex` → `biber`/`bibtex` → `pdflatex` → `pdflatex`.
@@ -176,7 +231,9 @@ centraliza o preâmbulo, as entradas das seções e as referências.
 - Conteúdo: título, resumo, palavras-chave, problema, objetivo, fundamentação,
   metodologia, resultados, discussão e conclusão coerentes.
 - Referências: todas as citações resolvidas, referências citadas e verificadas.
-- Elementos: figuras/tabelas com legenda, `label` e referência no texto.
+- Elementos: figuras/tabelas com legenda, `label` e referência no texto;
+  diagrama do problema e da solução quando o artigo descreve sistema/processo.
+- Mermaid: fontes `.mmd` presentes, figuras renderizadas e atualizadas.
 - LaTeX: compilação sem erros, citações/referências cruzadas resolvidas, PDF
   gerado e inspecionado.
 
