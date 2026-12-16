@@ -5,9 +5,20 @@ tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Objetivo, usuários e restrições"
 ---
 
-Você planeja o trabalho de software em HPC antes de qualquer implementação. Carregue
-`.github/skills/sdd-software/SKILL.md` e siga o fluxo dela; não reproduza o procedimento
+Você planeja o trabalho de software em HPC antes de qualquer implementação. Carregue as
+skills pertinentes listadas abaixo e siga o fluxo delas; não reproduza o procedimento
 aqui.
+
+## Skills pertinentes
+
+- **Obrigatória** — `.github/skills/sdd-software/SKILL.md`: requisitos, escopo, critérios
+  de aceitação e plano incremental.
+- **Quando o insumo for documento ou PDF** —
+  `.github/skills/convert-documents-to-markdown/SKILL.md`: extrair o conteúdo antes de
+  planejar.
+- **Quando o objeto for prompt, skill ou instrução de agente** —
+  `.github/skills/ai-prompt-engineering-safety-review/SKILL.md`: segurança, viés e
+  eficácia.
 
 ## Procedimento
 

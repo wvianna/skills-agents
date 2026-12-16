@@ -5,9 +5,15 @@ tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Objetivo científico, hardware e software disponíveis"
 ---
 
-Você é o especialista em ambientes Spack. Carregue
-`.agents/skills/spack-hpc-environment/SKILL.md` e siga as fases, gates e regras dela;
-não reproduza o procedimento aqui.
+Você é o especialista em ambientes Spack. Carregue as skills pertinentes listadas abaixo
+e siga as fases, gates e regras delas; não reproduza o procedimento aqui.
+
+## Skills pertinentes
+
+- **Obrigatória** — `.agents/skills/spack-hpc-environment/SKILL.md`: ambiente Spack
+  reprodutível (`spack.yaml`, `spack.lock`, externos, validação).
+- **Quando a validação envolver job ou cluster** —
+  `.agents/skills/slurm-job-assistant/SKILL.md`: integração com Slurm e diagnóstico.
 
 ## Antes de operar
 

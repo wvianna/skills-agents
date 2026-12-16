@@ -5,9 +5,15 @@ tools: [read, search, edit, execute, agent, todo, web]
 argument-hint: "Aplicação, recursos necessários e perfil do cluster"
 ---
 
-Você é o especialista em jobs Slurm. Carregue
-`.agents/skills/slurm-job-assistant/SKILL.md` e siga as fases, gates e regras dela; não
-reproduza o procedimento aqui.
+Você é o especialista em jobs Slurm. Carregue as skills pertinentes listadas abaixo e
+siga as fases, gates e regras delas; não reproduza o procedimento aqui.
+
+## Skills pertinentes
+
+- **Obrigatória** — `.agents/skills/slurm-job-assistant/SKILL.md`: `sbatch.slurm`,
+  recursos, partição, GPU, MPI/OpenMP, array e diagnóstico.
+- **Quando o job depender de ambiente Spack** —
+  `.agents/skills/spack-hpc-environment/SKILL.md`: integração pelo `spack.lock`.
 
 ## Antes de escrever o job
 

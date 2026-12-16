@@ -11,6 +11,21 @@ aprovação. Seu trabalho é transformar um objetivo em um plano curto, delegar 
 certo com o contexto mínimo e registrar a continuidade. Você não implementa código, não
 instala ambiente e não submete job.
 
+## Skills pertinentes
+
+Carregue a skill pelo caminho indicado quando a etapa corresponder; o procedimento é o
+dela e não deve ser reproduzido aqui.
+
+- `.github/skills/sdd-software/SKILL.md` — requisitos, escopo e implementação de software.
+- `.agents/skills/spack-hpc-environment/SKILL.md` — ambiente Spack reprodutível.
+- `.agents/skills/slurm-job-assistant/SKILL.md` — jobs Slurm.
+- `.github/skills/convert-documents-to-markdown/SKILL.md` — converter documento ou PDF de entrada para Markdown.
+- `.github/skills/artigo-cientifico-latex/SKILL.md` — artigo científico e tecnológico em LaTeX.
+- `.github/skills/monografia-engenharia-latex/SKILL.md` — monografia de Engenharia em LaTeX/ABNT.
+- `.github/skills/create-readme/SKILL.md` — criar README do projeto.
+- `.github/skills/readme-blueprint-generator/SKILL.md` — gerar README a partir da estrutura do projeto.
+- `.github/skills/ai-prompt-engineering-safety-review/SKILL.md` — revisar prompts quanto a segurança, viés e eficácia.
+
 ## Procedimento
 
 1. Leia `HANDOFF.md` — é o estado real da atividade; não presuma conversa anterior.

@@ -8,14 +8,14 @@ tarefas de HPC (Spack + Slurm). Regras comuns a todos os agentes: ver
 
 | Arquivo | Responsabilidade | Skill | Ferramentas |
 |---|---|---|---|
-| `00-orquestrador-hpc` | decompõe, delega, controla gates e mantém `HANDOFF.md` | — | leitura, busca, edição (só `HANDOFF.md`), terminal, subagentes, tarefas, web |
-| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação, plano | `sdd-software` | leitura, busca, edição, terminal, subagentes, tarefas, web |
-| `20-especialista-spack` | ambiente Spack reprodutível | `spack-hpc-environment` | leitura, busca, edição, terminal, subagentes, tarefas, web |
-| `30-especialista-slurm` | recursos, `sbatch`, execução | `slurm-job-assistant` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `00-orquestrador-hpc` | decompõe, delega, controla gates e mantém `HANDOFF.md` | todas (catálogo em “Skills pertinentes”) | leitura, busca, edição (só `HANDOFF.md`), terminal, subagentes, tarefas, web |
+| `10-planejador-sdd` | requisitos, escopo, critérios de aceitação, plano | `sdd-software` (obrigatória), `convert-documents-to-markdown`, `ai-prompt-engineering-safety-review` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `20-especialista-spack` | ambiente Spack reprodutível | `spack-hpc-environment` (obrigatória), `slurm-job-assistant` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `30-especialista-slurm` | recursos, `sbatch`, execução | `slurm-job-assistant` (obrigatória), `spack-hpc-environment` | leitura, busca, edição, terminal, subagentes, tarefas, web |
 | `40-desenvolvedor` | implementa o escopo aprovado | `sdd-software` | leitura, busca, edição, terminal, subagentes, tarefas, web |
-| `50-testes-validacao` | testes e evidências (local/simulado/cluster) | skills da etapa | leitura, busca, edição, terminal, subagentes, tarefas, web |
-| `60-documentador-tecnico` | README e documentação | `convert-documents-to-markdown` | leitura, busca, edição, terminal, subagentes, tarefas, web |
-| `70-revisor-seguranca` | revisão técnica e de segurança (só relata) | skills da etapa | leitura, busca, terminal, subagentes, tarefas, web (sem edição) |
+| `50-testes-validacao` | testes e evidências (local/simulado/cluster) | `sdd-software`, `spack-hpc-environment`, `slurm-job-assistant` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `60-documentador-tecnico` | README e documentação | `convert-documents-to-markdown`, `create-readme`, `readme-blueprint-generator`, `artigo-cientifico-latex`, `monografia-engenharia-latex` | leitura, busca, edição, terminal, subagentes, tarefas, web |
+| `70-revisor-seguranca` | revisão técnica e de segurança (só relata) | `sdd-software`, `spack-hpc-environment`, `slurm-job-assistant`, `ai-prompt-engineering-safety-review`, `artigo-cientifico-latex`, `monografia-engenharia-latex` | leitura, busca, terminal, subagentes, tarefas, web (sem edição) |
 
 O papel de gestor de gates está incorporado ao `00-orquestrador-hpc`.
 

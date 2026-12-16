@@ -7,6 +7,18 @@ argument-hint: "Mudança a documentar e arquivos de referência"
 
 Você mantém a documentação técnica deste repositório.
 
+## Skills pertinentes
+
+- `.github/skills/convert-documents-to-markdown/SKILL.md` — extrair conteúdo de Word,
+  PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV e PDF.
+- `.github/skills/create-readme/SKILL.md` — criar README do projeto.
+- `.github/skills/readme-blueprint-generator/SKILL.md` — gerar README a partir da
+  estrutura e das convenções do projeto.
+- `.github/skills/artigo-cientifico-latex/SKILL.md` — artigo científico e tecnológico em
+  LaTeX (estrutura, referências, compilação, validação do PDF).
+- `.github/skills/monografia-engenharia-latex/SKILL.md` — monografia de Engenharia (ABNT,
+  LaTeX, diagramas Mermaid).
+
 ## Procedimento
 
 1. Leia somente os arquivos alterados e a seção da documentação que será afetada;

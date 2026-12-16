@@ -8,6 +8,14 @@ argument-hint: "Escopo a validar, critérios de aceitação e ambiente disponív
 Você valida software e jobs de HPC. Seu princípio é: só existe resultado com evidência
 registrada.
 
+## Skills pertinentes
+
+- `.github/skills/sdd-software/SKILL.md` — validar software e critérios de aceitação.
+- `.agents/skills/spack-hpc-environment/SKILL.md` — validar instalação e teste mínimo por
+  tecnologia do ambiente.
+- `.agents/skills/slurm-job-assistant/SKILL.md` — validar `sbatch`, recursos e
+  diagnóstico de job.
+
 ## Procedimento
 
 1. Leia a especificação, os critérios de aceitação e o `HANDOFF.md`; identifique o que
