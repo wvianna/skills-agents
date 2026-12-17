@@ -6,6 +6,38 @@ Coleção de **skills e agentes para agentes de IA** (GitHub Copilot, Claude Cod
 
 Repositório: <https://github.com/wvianna/skills-agents>
 
+## Começar um projeto novo
+
+Use este repositório como base para um projeto novo: ele já traz as skills e os perfis de agentes prontos. Clone já com o nome do seu projeto:
+
+```
+git clone https://github.com/wvianna/skills-agents.git meu-projeto
+cd meu-projeto
+```
+
+Se já clonou como `skills-agents`, renomeie o diretório:
+
+```
+mv skills-agents meu-projeto
+```
+
+Para iniciar o histórico do Git do zero (opcional; descarta os commits deste repositório):
+
+```
+rm -rf .git
+git init
+```
+
+Para escrever o README do seu projeto (opcional; este conteúdo continua no repositório do
+GitHub):
+
+```
+rm README.md
+```
+
+Para instalar as skills em um projeto que já existe, veja
+[Instalar as skills](#instalar-as-skills).
+
 ## Estrutura
 
 ```
@@ -254,7 +286,7 @@ Regra prática: se a informação não estiver no `HANDOFF.md`, ela se perde.
 Os perfis vivem no workspace (`.github/agents/`), então são compartilhados pelo time ao
 versionar o repositório.
 
-## Como usar
+## Instalar as skills
 
 **Em um projeto:** copie (ou crie um symlink de) a pasta da skill para uma destas localizações:
 
